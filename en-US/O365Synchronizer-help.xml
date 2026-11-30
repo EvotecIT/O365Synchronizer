@@ -27,7 +27,7 @@ If you want to remove all contacts use -All parameter.</maml:para>
             <maml:name>SwitchParameter</maml:name>
             <maml:uri />
           </dev:type>
-          <dev:defaultValue>False</dev:defaultValue>
+          <dev:defaultValue>None</dev:defaultValue>
         </command:parameter>
         <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="False" position="2" aliases="none">
           <maml:name>FolderName</maml:name>
@@ -52,7 +52,7 @@ The folder is removed only when empty; use -All to remove all contacts first if 
             <maml:name>SwitchParameter</maml:name>
             <maml:uri />
           </dev:type>
-          <dev:defaultValue>False</dev:defaultValue>
+          <dev:defaultValue>None</dev:defaultValue>
         </command:parameter>
         <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="False" position="named" aliases="none">
           <maml:name>FullLogging</maml:name>
@@ -64,7 +64,7 @@ The folder is removed only when empty; use -All to remove all contacts first if 
             <maml:name>SwitchParameter</maml:name>
             <maml:uri />
           </dev:type>
-          <dev:defaultValue>False</dev:defaultValue>
+          <dev:defaultValue>None</dev:defaultValue>
         </command:parameter>
         <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="False" position="1" aliases="none">
           <maml:name>GuidPrefix</maml:name>
@@ -109,7 +109,7 @@ Output adds plain log strings to the success stream alongside any returned data.
             <maml:name>String</maml:name>
             <maml:uri />
           </dev:type>
-          <dev:defaultValue>Host</dev:defaultValue>
+          <dev:defaultValue>None</dev:defaultValue>
         </command:parameter>
       </command:syntaxItem>
     </command:syntax>
@@ -124,7 +124,7 @@ Output adds plain log strings to the success stream alongside any returned data.
           <maml:name>SwitchParameter</maml:name>
           <maml:uri />
         </dev:type>
-        <dev:defaultValue>False</dev:defaultValue>
+        <dev:defaultValue>None</dev:defaultValue>
       </command:parameter>
       <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="False" position="2" aliases="none">
         <maml:name>FolderName</maml:name>
@@ -149,7 +149,7 @@ The folder is removed only when empty; use -All to remove all contacts first if 
           <maml:name>SwitchParameter</maml:name>
           <maml:uri />
         </dev:type>
-        <dev:defaultValue>False</dev:defaultValue>
+        <dev:defaultValue>None</dev:defaultValue>
       </command:parameter>
       <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="False" position="named" aliases="none">
         <maml:name>FullLogging</maml:name>
@@ -161,7 +161,7 @@ The folder is removed only when empty; use -All to remove all contacts first if 
           <maml:name>SwitchParameter</maml:name>
           <maml:uri />
         </dev:type>
-        <dev:defaultValue>False</dev:defaultValue>
+        <dev:defaultValue>None</dev:defaultValue>
       </command:parameter>
       <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="False" position="1" aliases="none">
         <maml:name>GuidPrefix</maml:name>
@@ -206,7 +206,7 @@ Output adds plain log strings to the success stream alongside any returned data.
           <maml:name>String</maml:name>
           <maml:uri />
         </dev:type>
-        <dev:defaultValue>Host</dev:defaultValue>
+        <dev:defaultValue>None</dev:defaultValue>
       </command:parameter>
     </command:parameters>
     <command:inputTypes />
@@ -314,7 +314,7 @@ suffix when duplicates are detected during synchronization.</maml:para>
             <maml:name>SwitchParameter</maml:name>
             <maml:uri />
           </dev:type>
-          <dev:defaultValue>False</dev:defaultValue>
+          <dev:defaultValue>None</dev:defaultValue>
         </command:parameter>
         <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="False" position="4" aliases="none">
           <maml:name>LogFilePattern</maml:name>
@@ -341,7 +341,7 @@ Requires LogFilePattern to enable pruning. Zero disables pruning.</maml:para>
             <maml:name>Int32</maml:name>
             <maml:uri />
           </dev:type>
-          <dev:defaultValue>0</dev:defaultValue>
+          <dev:defaultValue>None</dev:defaultValue>
         </command:parameter>
         <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="False" position="2" aliases="none">
           <maml:name>LogPath</maml:name>
@@ -373,7 +373,7 @@ Output adds plain log strings to the success stream alongside any returned data.
             <maml:name>String</maml:name>
             <maml:uri />
           </dev:type>
-          <dev:defaultValue>Host</dev:defaultValue>
+          <dev:defaultValue>None</dev:defaultValue>
         </command:parameter>
         <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="False" position="named" aliases="none">
           <maml:name>SkipAdd</maml:name>
@@ -385,7 +385,7 @@ Output adds plain log strings to the success stream alongside any returned data.
             <maml:name>SwitchParameter</maml:name>
             <maml:uri />
           </dev:type>
-          <dev:defaultValue>False</dev:defaultValue>
+          <dev:defaultValue>None</dev:defaultValue>
         </command:parameter>
         <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="False" position="named" aliases="none">
           <maml:name>SkipRemove</maml:name>
@@ -397,7 +397,7 @@ Output adds plain log strings to the success stream alongside any returned data.
             <maml:name>SwitchParameter</maml:name>
             <maml:uri />
           </dev:type>
-          <dev:defaultValue>False</dev:defaultValue>
+          <dev:defaultValue>None</dev:defaultValue>
         </command:parameter>
         <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="False" position="named" aliases="none">
           <maml:name>SkipUpdate</maml:name>
@@ -409,7 +409,7 @@ Output adds plain log strings to the success stream alongside any returned data.
             <maml:name>SwitchParameter</maml:name>
             <maml:uri />
           </dev:type>
-          <dev:defaultValue>False</dev:defaultValue>
+          <dev:defaultValue>None</dev:defaultValue>
         </command:parameter>
         <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="False" position="0" aliases="none">
           <maml:name>SourceObjects</maml:name>
@@ -450,7 +450,7 @@ suffix when duplicates are detected during synchronization.</maml:para>
           <maml:name>SwitchParameter</maml:name>
           <maml:uri />
         </dev:type>
-        <dev:defaultValue>False</dev:defaultValue>
+        <dev:defaultValue>None</dev:defaultValue>
       </command:parameter>
       <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="False" position="4" aliases="none">
         <maml:name>LogFilePattern</maml:name>
@@ -477,7 +477,7 @@ Requires LogFilePattern to enable pruning. Zero disables pruning.</maml:para>
           <maml:name>Int32</maml:name>
           <maml:uri />
         </dev:type>
-        <dev:defaultValue>0</dev:defaultValue>
+        <dev:defaultValue>None</dev:defaultValue>
       </command:parameter>
       <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="False" position="2" aliases="none">
         <maml:name>LogPath</maml:name>
@@ -509,7 +509,7 @@ Output adds plain log strings to the success stream alongside any returned data.
           <maml:name>String</maml:name>
           <maml:uri />
         </dev:type>
-        <dev:defaultValue>Host</dev:defaultValue>
+        <dev:defaultValue>None</dev:defaultValue>
       </command:parameter>
       <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="False" position="named" aliases="none">
         <maml:name>SkipAdd</maml:name>
@@ -521,7 +521,7 @@ Output adds plain log strings to the success stream alongside any returned data.
           <maml:name>SwitchParameter</maml:name>
           <maml:uri />
         </dev:type>
-        <dev:defaultValue>False</dev:defaultValue>
+        <dev:defaultValue>None</dev:defaultValue>
       </command:parameter>
       <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="False" position="named" aliases="none">
         <maml:name>SkipRemove</maml:name>
@@ -533,7 +533,7 @@ Output adds plain log strings to the success stream alongside any returned data.
           <maml:name>SwitchParameter</maml:name>
           <maml:uri />
         </dev:type>
-        <dev:defaultValue>False</dev:defaultValue>
+        <dev:defaultValue>None</dev:defaultValue>
       </command:parameter>
       <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="False" position="named" aliases="none">
         <maml:name>SkipUpdate</maml:name>
@@ -545,7 +545,7 @@ Output adds plain log strings to the success stream alongside any returned data.
           <maml:name>SwitchParameter</maml:name>
           <maml:uri />
         </dev:type>
-        <dev:defaultValue>False</dev:defaultValue>
+        <dev:defaultValue>None</dev:defaultValue>
       </command:parameter>
       <command:parameter required="true" variableLength="false" globbing="false" pipelineInput="False" position="0" aliases="none">
         <maml:name>SourceObjects</maml:name>
@@ -664,7 +664,7 @@ When Category is provided, assigns those categories to synchronized contacts.</m
             <maml:name>SwitchParameter</maml:name>
             <maml:uri />
           </dev:type>
-          <dev:defaultValue>False</dev:defaultValue>
+          <dev:defaultValue>None</dev:defaultValue>
         </command:parameter>
         <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="False" position="named" aliases="none">
           <maml:name>DoNotRequireAssignedLicenses</maml:name>
@@ -677,7 +677,7 @@ The licenses are checked by looking at AssignedLicenses property of the user, an
             <maml:name>SwitchParameter</maml:name>
             <maml:uri />
           </dev:type>
-          <dev:defaultValue>False</dev:defaultValue>
+          <dev:defaultValue>None</dev:defaultValue>
         </command:parameter>
         <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="False" position="named" aliases="none">
           <maml:name>ExcludeHiddenFromAddressList</maml:name>
@@ -695,7 +695,7 @@ as hidden from the address list.</maml:para>
             <maml:name>SwitchParameter</maml:name>
             <maml:uri />
           </dev:type>
-          <dev:defaultValue>False</dev:defaultValue>
+          <dev:defaultValue>None</dev:defaultValue>
         </command:parameter>
         <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="False" position="0" aliases="none">
           <maml:name>Filter</maml:name>
@@ -753,7 +753,7 @@ Exchange session.</maml:para>
             <maml:name>HiddenAddressListSource</maml:name>
             <maml:uri />
           </dev:type>
-          <dev:defaultValue>Graph</dev:defaultValue>
+          <dev:defaultValue>None</dev:defaultValue>
         </command:parameter>
         <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="5" aliases="none">
           <maml:name>IncludeExternalUsers</maml:name>
@@ -791,7 +791,7 @@ Output adds plain log strings to the success stream alongside any returned data.
             <maml:name>String</maml:name>
             <maml:uri />
           </dev:type>
-          <dev:defaultValue>Host</dev:defaultValue>
+          <dev:defaultValue>None</dev:defaultValue>
         </command:parameter>
         <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="2" aliases="none">
           <maml:name>MemberTypes</maml:name>
@@ -808,7 +808,7 @@ Output adds plain log strings to the success stream alongside any returned data.
             <maml:name>String[]</maml:name>
             <maml:uri />
           </dev:type>
-          <dev:defaultValue>@('Member')</dev:defaultValue>
+          <dev:defaultValue>None</dev:defaultValue>
         </command:parameter>
         <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="False" position="named" aliases="none">
           <maml:name>NicknameSource</maml:name>
@@ -826,7 +826,7 @@ of the Exchange mail alias. Use MailNickname to preserve legacy behavior.</maml:
             <maml:name>String</maml:name>
             <maml:uri />
           </dev:type>
-          <dev:defaultValue>DisplayName</dev:defaultValue>
+          <dev:defaultValue>None</dev:defaultValue>
         </command:parameter>
         <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="False" position="named" aliases="none">
           <maml:name>PassThru</maml:name>
@@ -838,7 +838,7 @@ of the Exchange mail alias. Use MailNickname to preserve legacy behavior.</maml:
             <maml:name>SwitchParameter</maml:name>
             <maml:uri />
           </dev:type>
-          <dev:defaultValue>False</dev:defaultValue>
+          <dev:defaultValue>None</dev:defaultValue>
         </command:parameter>
         <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="False" position="named" aliases="none">
           <maml:name>RemoveDuplicateContacts</maml:name>
@@ -852,7 +852,7 @@ Use WhatIf to review removal actions first.</maml:para>
             <maml:name>SwitchParameter</maml:name>
             <maml:uri />
           </dev:type>
-          <dev:defaultValue>False</dev:defaultValue>
+          <dev:defaultValue>None</dev:defaultValue>
         </command:parameter>
         <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="False" position="named" aliases="none">
           <maml:name>RequireEmailAddress</maml:name>
@@ -864,7 +864,7 @@ Use WhatIf to review removal actions first.</maml:para>
             <maml:name>SwitchParameter</maml:name>
             <maml:uri />
           </dev:type>
-          <dev:defaultValue>False</dev:defaultValue>
+          <dev:defaultValue>None</dev:defaultValue>
         </command:parameter>
         <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="named" aliases="none">
           <maml:name>SyncField</maml:name>
@@ -896,7 +896,21 @@ FileAs synchronization identity markers are always maintained.</maml:para>
             <maml:name>String[]</maml:name>
             <maml:uri />
           </dev:type>
-          <dev:defaultValue>@('All')</dev:defaultValue>
+          <dev:defaultValue>None</dev:defaultValue>
+        </command:parameter>
+        <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="False" position="named" aliases="none">
+          <maml:name>SyncPhotos</maml:name>
+          <maml:description>
+            <maml:para>Copies Entra user photos to managed personal contacts independently of SyncField.&#xD;
+An absent source photo leaves the contact photo in place. Requires permission&#xD;
+to read user profile photos and write mailbox contacts.</maml:para>
+          </maml:description>
+          <command:parameterValue required="false" variableLength="false">SwitchParameter</command:parameterValue>
+          <dev:type>
+            <maml:name>SwitchParameter</maml:name>
+            <maml:uri />
+          </dev:type>
+          <dev:defaultValue>None</dev:defaultValue>
         </command:parameter>
         <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="1" aliases="none">
           <maml:name>UserId</maml:name>
@@ -935,7 +949,7 @@ FileAs synchronization identity markers are always maintained.</maml:para>
           <maml:name>SwitchParameter</maml:name>
           <maml:uri />
         </dev:type>
-        <dev:defaultValue>False</dev:defaultValue>
+        <dev:defaultValue>None</dev:defaultValue>
       </command:parameter>
       <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="False" position="named" aliases="none">
         <maml:name>DoNotRequireAssignedLicenses</maml:name>
@@ -948,7 +962,7 @@ The licenses are checked by looking at AssignedLicenses property of the user, an
           <maml:name>SwitchParameter</maml:name>
           <maml:uri />
         </dev:type>
-        <dev:defaultValue>False</dev:defaultValue>
+        <dev:defaultValue>None</dev:defaultValue>
       </command:parameter>
       <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="False" position="named" aliases="none">
         <maml:name>ExcludeHiddenFromAddressList</maml:name>
@@ -966,7 +980,7 @@ as hidden from the address list.</maml:para>
           <maml:name>SwitchParameter</maml:name>
           <maml:uri />
         </dev:type>
-        <dev:defaultValue>False</dev:defaultValue>
+        <dev:defaultValue>None</dev:defaultValue>
       </command:parameter>
       <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="False" position="0" aliases="none">
         <maml:name>Filter</maml:name>
@@ -1024,7 +1038,7 @@ Exchange session.</maml:para>
           <maml:name>HiddenAddressListSource</maml:name>
           <maml:uri />
         </dev:type>
-        <dev:defaultValue>Graph</dev:defaultValue>
+        <dev:defaultValue>None</dev:defaultValue>
       </command:parameter>
       <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="5" aliases="none">
         <maml:name>IncludeExternalUsers</maml:name>
@@ -1062,7 +1076,7 @@ Output adds plain log strings to the success stream alongside any returned data.
           <maml:name>String</maml:name>
           <maml:uri />
         </dev:type>
-        <dev:defaultValue>Host</dev:defaultValue>
+        <dev:defaultValue>None</dev:defaultValue>
       </command:parameter>
       <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="2" aliases="none">
         <maml:name>MemberTypes</maml:name>
@@ -1079,7 +1093,7 @@ Output adds plain log strings to the success stream alongside any returned data.
           <maml:name>String[]</maml:name>
           <maml:uri />
         </dev:type>
-        <dev:defaultValue>@('Member')</dev:defaultValue>
+        <dev:defaultValue>None</dev:defaultValue>
       </command:parameter>
       <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="False" position="named" aliases="none">
         <maml:name>NicknameSource</maml:name>
@@ -1097,7 +1111,7 @@ of the Exchange mail alias. Use MailNickname to preserve legacy behavior.</maml:
           <maml:name>String</maml:name>
           <maml:uri />
         </dev:type>
-        <dev:defaultValue>DisplayName</dev:defaultValue>
+        <dev:defaultValue>None</dev:defaultValue>
       </command:parameter>
       <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="False" position="named" aliases="none">
         <maml:name>PassThru</maml:name>
@@ -1109,7 +1123,7 @@ of the Exchange mail alias. Use MailNickname to preserve legacy behavior.</maml:
           <maml:name>SwitchParameter</maml:name>
           <maml:uri />
         </dev:type>
-        <dev:defaultValue>False</dev:defaultValue>
+        <dev:defaultValue>None</dev:defaultValue>
       </command:parameter>
       <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="False" position="named" aliases="none">
         <maml:name>RemoveDuplicateContacts</maml:name>
@@ -1123,7 +1137,7 @@ Use WhatIf to review removal actions first.</maml:para>
           <maml:name>SwitchParameter</maml:name>
           <maml:uri />
         </dev:type>
-        <dev:defaultValue>False</dev:defaultValue>
+        <dev:defaultValue>None</dev:defaultValue>
       </command:parameter>
       <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="False" position="named" aliases="none">
         <maml:name>RequireEmailAddress</maml:name>
@@ -1135,7 +1149,7 @@ Use WhatIf to review removal actions first.</maml:para>
           <maml:name>SwitchParameter</maml:name>
           <maml:uri />
         </dev:type>
-        <dev:defaultValue>False</dev:defaultValue>
+        <dev:defaultValue>None</dev:defaultValue>
       </command:parameter>
       <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="named" aliases="none">
         <maml:name>SyncField</maml:name>
@@ -1167,7 +1181,21 @@ FileAs synchronization identity markers are always maintained.</maml:para>
           <maml:name>String[]</maml:name>
           <maml:uri />
         </dev:type>
-        <dev:defaultValue>@('All')</dev:defaultValue>
+        <dev:defaultValue>None</dev:defaultValue>
+      </command:parameter>
+      <command:parameter required="false" variableLength="false" globbing="false" pipelineInput="False" position="named" aliases="none">
+        <maml:name>SyncPhotos</maml:name>
+        <maml:description>
+          <maml:para>Copies Entra user photos to managed personal contacts independently of SyncField.&#xD;
+An absent source photo leaves the contact photo in place. Requires permission&#xD;
+to read user profile photos and write mailbox contacts.</maml:para>
+        </maml:description>
+        <command:parameterValue required="false" variableLength="false">SwitchParameter</command:parameterValue>
+        <dev:type>
+          <maml:name>SwitchParameter</maml:name>
+          <maml:uri />
+        </dev:type>
+        <dev:defaultValue>None</dev:defaultValue>
       </command:parameter>
       <command:parameter required="false" variableLength="true" globbing="false" pipelineInput="False" position="1" aliases="none">
         <maml:name>UserId</maml:name>
@@ -1333,6 +1361,16 @@ Sync-O365PersonalContact -UserId 'user@contoso.com' -MemberTypes 'Member' -Categ
           <maml:para>PS &gt; </maml:para>
         </maml:introduction>
         <dev:code>Sync-O365PersonalContact -UserId 'user@contoso.com' -GuidPrefix 'O365Synchronizer' -RemoveDuplicateContacts -WhatIf</dev:code>
+        <dev:remarks>
+          <maml:para></maml:para>
+        </dev:remarks>
+      </command:example>
+      <command:example>
+        <maml:title>-------------------------- EXAMPLE 14 --------------------------</maml:title>
+        <maml:introduction>
+          <maml:para>PS &gt; </maml:para>
+        </maml:introduction>
+        <dev:code>Sync-O365PersonalContact -UserId 'user@contoso.com' -SyncPhotos -WhatIf -PassThru</dev:code>
         <dev:remarks>
           <maml:para></maml:para>
         </dev:remarks>
@@ -1692,7 +1730,7 @@ The filter is applied to Get-MgUser and affects only Member/Guest queries.</maml
             <maml:name>Int32</maml:name>
             <maml:uri />
           </dev:type>
-          <dev:defaultValue>0</dev:defaultValue>
+          <dev:defaultValue>None</dev:defaultValue>
         </command:parameter>
       </command:syntaxItem>
     </command:syntax>
@@ -1743,7 +1781,7 @@ The filter is applied to Get-MgUser and affects only Member/Guest queries.</maml
           <maml:name>Int32</maml:name>
           <maml:uri />
         </dev:type>
-        <dev:defaultValue>0</dev:defaultValue>
+        <dev:defaultValue>None</dev:defaultValue>
       </command:parameter>
     </command:parameters>
     <command:inputTypes />
