@@ -218,6 +218,24 @@ Review the preview before removing `-WhatIf`. This does not merge personal
 contacts by display name or email, and contacts outside the configured marker
 prefix are excluded from cleanup.
 
+#### Copy directory profile photos
+
+Use `-SyncPhotos` to copy Entra user photos to managed personal contacts in the
+default Contacts folder or the folder selected by `-FolderName`. It runs
+independently of `-SyncField` and leaves the existing contact photo in place if the
+source user has no photo. Photo changes and failures appear as separate actions
+with `-PassThru`. The same sync command can retry a failed photo upload.
+
+```powershell
+Sync-O365PersonalContact -UserId 'user@contoso.com' -SyncPhotos -WhatIf -PassThru
+```
+
+For app-only access, the source photo requires `ProfilePhoto.Read.All` or
+`User.Read.All`. Writing the mailbox contact photo requires `Contacts.ReadWrite`.
+Outlook and the phone's native contacts app determine whether a synced mailbox
+photo appears for incoming calls. Microsoft documents native contact photo sync
+for [Outlook on Android](https://learn.microsoft.com/en-us/exchange/clients-and-mobile-in-exchange-online/outlook-for-ios-and-android/outlook-for-ios-and-android-faq#q-does-outlook-for-ios-and-android-support-contact-management-functionality-what-about-integration-with-the-operating-system-features).
+
 #### Run unattended each week
 
 Run a synchronization script through Windows Task Scheduler or an automation
@@ -252,24 +270,22 @@ If you only want to include external users without licenses, use `-IncludeExtern
 # include only external users without licenses (guests and #EXT# UPNs)
 Sync-O365PersonalContact -UserId 'przemyslaw.klys@test.pl' -MemberTypes 'Member', 'Guest' -IncludeExternalUsers 'Guest', 'ExtUPN' -Verbose
 
-# opt-in, best-effort Graph fallback only
-Sync-O365PersonalContact -UserId 'przemyslaw.klys@test.pl' -MemberTypes 'Member' -ExcludeHiddenFromAddressList -HiddenAddressListSource Graph -Verbose
-
-# users stay in scope when Graph returns showInAddressList as null, omits it, or does not expose it reliably
-
-# recommended authoritative Exchange-backed filtering
-Sync-O365PersonalContact -UserId 'przemyslaw.klys@test.pl' -MemberTypes 'Member', 'Contact' -ExcludeHiddenFromAddressList -HiddenAddressListSource Exchange -Verbose
 ```
 
-Microsoft's Graph user documentation marks `showInAddressList` as "Do not use in Microsoft Graph". Because of that, `-HiddenAddressListSource Graph` is intentionally documented as an opt-in compatibility fallback only.
-Use `-HiddenAddressListSource Graph` only when you want to stay on the existing Graph-only auth model and best-effort filtering is acceptable.
-Use `-HiddenAddressListSource Exchange` when you want the recommended authoritative signal from Exchange Online and can provide an active Exchange session.
+Use Exchange Online to filter recipients hidden from address lists. Preview the
+changes first because the sync can remove existing managed cards for hidden
+recipients.
 
 ```powershell
 # Exchange-backed hidden-address filtering requires an Exchange Online session
 Connect-ExchangeOnline -UserPrincipalName 'admin@contoso.com'
-Sync-O365PersonalContact -UserId 'przemyslaw.klys@test.pl' -MemberTypes 'Member', 'Contact' -ExcludeHiddenFromAddressList -HiddenAddressListSource Exchange -Verbose
+Sync-O365PersonalContact -UserId 'user@contoso.com' -MemberTypes 'Member','Contact' -ExcludeHiddenFromAddressList -HiddenAddressListSource Exchange -WhatIf -PassThru
 ```
+
+Graph-only scripts can select `-HiddenAddressListSource Graph` for best-effort
+filtering of users. Users stay in scope when Graph omits `showInAddressList`.
+Microsoft advises against relying on the property, and Graph organization
+contacts do not expose it.
 
 ### Synchronize users between tenants
 

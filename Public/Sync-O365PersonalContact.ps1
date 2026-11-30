@@ -75,6 +75,11 @@
     selected folder. Does not merge unrelated personal contacts by name or email.
     Use WhatIf to review removal actions first.
 
+    .PARAMETER SyncPhotos
+    Copies Entra user photos to managed personal contacts independently of SyncField.
+    An absent source photo leaves the contact photo in place. Requires permission
+    to read user profile photos and write mailbox contacts.
+
     .PARAMETER LogStream
     Routes messages to Host (default), Output, Verbose, or Information for this call.
     Use -LogStream Output for Azure Automation without enabling verbose job logging.
@@ -130,6 +135,9 @@
     .EXAMPLE
     Sync-O365PersonalContact -UserId 'user@contoso.com' -GuidPrefix 'O365Synchronizer' -RemoveDuplicateContacts -WhatIf
 
+    .EXAMPLE
+    Sync-O365PersonalContact -UserId 'user@contoso.com' -SyncPhotos -WhatIf -PassThru
+
     .OUTPUTS
     With PassThru, returns action records describing contact creation, updates,
     removals and failures. WhatIf previews writes without changing contacts.
@@ -156,6 +164,7 @@
         [ValidateSet('All', 'DisplayName', 'GivenName', 'Surname', 'Nickname', 'Mail', 'MobilePhone', 'HomePhone', 'BusinessPhones', 'CompanyName', 'Department', 'JobTitle', 'Manager', 'BusinessAddress', 'Categories')]
         [string[]] $SyncField = @('All'),
         [switch] $RemoveDuplicateContacts,
+        [switch] $SyncPhotos,
         [switch] $PassThru,
         [ValidateSet('Host', 'Output', 'Verbose', 'Information')][string] $LogStream = 'Host'
     )
@@ -199,13 +208,18 @@
         return
     }
 
+    $PhotoCache = if ($SyncPhotos) { @{} }
     foreach ($User in $UserId) {
         $FolderInformation = Initialize-FolderName -UserId $User -FolderName $FolderName
         if ($FolderInformation -eq $false) {
             return
         }
         # Lets get all contacts of given person and cache them
-        $ExistingContacts = Get-O365ExistingUserContacts -UserID $User -GuidPrefix $GuidPrefix -FolderName $FolderName -IncludeDuplicates:$RemoveDuplicateContacts
+        $ExistingContacts = if ($FolderInformation.IsPlanned) {
+            [ordered] @{}
+        } else {
+            Get-O365ExistingUserContacts -UserID $User -GuidPrefix $GuidPrefix -FolderName $FolderName -IncludeDuplicates:$RemoveDuplicateContacts
+        }
         if ($ExistingContacts -eq $false) {
             continue
         }
@@ -223,6 +237,9 @@
         }
         if ($PSBoundParameters.ContainsKey('Category')) {
             $syncInternalSplat['Category'] = $Category
+        }
+        if ($SyncPhotos) {
+            $syncInternalSplat['PhotoCache'] = $PhotoCache
         }
         $Actions = Sync-InternalO365PersonalContact @syncInternalSplat
         if ($PassThru) {

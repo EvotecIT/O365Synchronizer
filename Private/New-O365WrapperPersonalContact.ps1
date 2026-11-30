@@ -146,6 +146,9 @@
     .PARAMETER YomiGivenName
     Phonetic given name.
 
+    .PARAMETER PassThru
+    Returns the new Graph contact instead of a success flag.
+
     .PARAMETER YomiSurname
     Phonetic surname.
     #>
@@ -153,6 +156,7 @@
     param(
         [string] $UserId,
         [string] $AssistantName,
+        [switch] $PassThru,
 
         [DateTime] $Birthday,
 
@@ -278,7 +282,10 @@
 
     if ([string]::IsNullOrEmpty($ContactFolderID)) {
         try {
-            $null = New-MgUserContact @contactSplat
+            $CreatedContact = New-MgUserContact @contactSplat
+            if ($PassThru) {
+                return $CreatedContact
+            }
             $true
         } catch {
             Write-O365Log -Text "[!] ", "Failed to create contact for ", $DisplayName, " because: ", $_.Exception.Message -Color Yellow, White, Red, White, Red, White, Red
@@ -286,7 +293,10 @@
         }
     } else {
         try {
-            $null = New-MgUserContactFolderContact @contactSplat
+            $CreatedContact = New-MgUserContactFolderContact @contactSplat
+            if ($PassThru) {
+                return $CreatedContact
+            }
             $true
         } catch {
             Write-O365Log -Text "[!] ", "Failed to create contact for ", $DisplayName, " because: ", $_.Exception.Message -Color Yellow, White, Red, White, Red, White, Red

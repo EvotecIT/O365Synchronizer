@@ -29,6 +29,9 @@
 
     .PARAMETER NicknameSource
     Directory property used for the personal contact nickname.
+
+    .PARAMETER CreatedContactId
+    Optional reference receiving the newly created Graph contact ID.
     #>
     [CmdletBinding()]
     param(
@@ -39,7 +42,8 @@
         [object] $FolderInformation,
         [string[]] $Category,
         [ValidateSet('DisplayName', 'MailNickname')][string] $NicknameSource = 'DisplayName',
-        [string[]] $SyncField = @('All')
+        [string[]] $SyncField = @('All'),
+        [ref] $CreatedContactId
     )
     $Fields = @(Resolve-O365PersonalContactSyncFields -SyncField $SyncField)
     if ($RequireEmailAddress) {
@@ -89,7 +93,12 @@
         if ($FolderInformation) {
             $newO365WrapperPersonalContactSplat['ContactFolderID'] = $FolderInformation.Id
         }
-        $StatusNew = New-O365WrapperPersonalContact @newO365WrapperPersonalContactSplat @PropertiesToUpdate
+        if ($null -ne $CreatedContactId) {
+            $newO365WrapperPersonalContactSplat['PassThru'] = $true
+        }
+        if (-not ($WhatIfPreference -and $FolderInformation.IsPlanned)) {
+            $StatusNew = New-O365WrapperPersonalContact @newO365WrapperPersonalContactSplat @PropertiesToUpdate
+        }
         $ErrorMessage = ''
     } catch {
         $ErrorMessage = $_.Exception.Message
@@ -101,7 +110,10 @@
     }
     if ($WhatIfPreference) {
         $Status = 'OK (WhatIf)'
-    } elseif ($StatusNew -eq $true) {
+    } elseif ($null -ne $CreatedContactId -and $StatusNew.Id) {
+        $CreatedContactId.Value = $StatusNew.Id
+        $Status = 'OK'
+    } elseif ($StatusNew -is [bool] -and $StatusNew) {
         $Status = 'OK'
     } else {
         $Status = 'Failed'

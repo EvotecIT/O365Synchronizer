@@ -36,6 +36,9 @@
 
     .PARAMETER NicknameSource
     Directory property used for the personal contact nickname.
+
+    .PARAMETER PhotoCache
+    When supplied, enables photo sync and caches source reads across mailboxes.
     #>
     [cmdletBinding(SupportsShouldProcess)]
     param(
@@ -48,7 +51,8 @@
         [System.Collections.IDictionary] $ExistingContacts,
         [string[]] $Category,
         [ValidateSet('DisplayName', 'MailNickname')][string] $NicknameSource = 'DisplayName',
-        [string[]] $SyncField = @('All')
+        [string[]] $SyncField = @('All'),
+        [hashtable] $PhotoCache
     )
     $ListActions = [System.Collections.Generic.List[object]]::new()
     foreach ($UsersInternalID in $ExistingUsers.Keys) {
@@ -60,6 +64,8 @@
         }
         $Entry = $User.Id
         $Contact = $ExistingContacts[$Entry]
+        $ContactId = $null
+        $SyncPhoto = $null -ne $PhotoCache -and $User.Type -in 'Member', 'Guest'
 
         if ($Contact) {
             # Contact exists, lets check if we need to update it
@@ -77,6 +83,7 @@
                 $setInternalSplat['Category'] = $Category
             }
             $OutputObject = Set-O365InternalContact @setInternalSplat
+            $ContactId = $Contact.Id
             $ListActions.Add($OutputObject)
         } else {
             # Contact does not exist, lets create it
@@ -92,8 +99,22 @@
             if ($PSBoundParameters.ContainsKey('Category')) {
                 $newInternalSplat['Category'] = $Category
             }
+            if ($SyncPhoto) {
+                $newInternalSplat['CreatedContactId'] = [ref] $ContactId
+            }
             $OutputObject = New-O365InternalContact @newInternalSplat
             $ListActions.Add($OutputObject)
+        }
+        if ($SyncPhoto -and ($Contact -or $OutputObject.Status -in 'OK', 'OK (WhatIf)')) {
+            $photoSplat = @{
+                UserId = $UserId
+                Source = $User
+                ContactId = $ContactId
+                FolderId = $FolderInformation.Id
+                PhotoCache = $PhotoCache
+                NewContact = -not $Contact
+            }
+            $ListActions.Add((Sync-O365PersonalContactPhoto @photoSplat))
         }
     }
     # now lets remove any contacts that are not required or filtered out, folder name is not needed here

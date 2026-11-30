@@ -11,7 +11,7 @@ Synchronizes Users, Contacts and Guests to Personal Contacts of given user.
 ## SYNTAX
 ### __AllParameterSets
 ```powershell
-Sync-O365PersonalContact [[-Filter] <scriptblock>] [[-UserId] <string[]>] [[-MemberTypes] <string[]>] [[-GuidPrefix] <string>] [[-FolderName] <string>] [[-IncludeExternalUsers] <string[]>] [[-Category] <string[]>] [-RequireEmailAddress] [-DoNotRequireAccountEnabled] [-DoNotRequireAssignedLicenses] [-ExcludeHiddenFromAddressList] [-HiddenAddressListSource <HiddenAddressListSource>] [-NicknameSource <string>] [-SyncField <string[]>] [-RemoveDuplicateContacts] [-PassThru] [-LogStream <string>] [-WhatIf] [-Confirm] [<CommonParameters>]
+Sync-O365PersonalContact [[-Filter] <scriptblock>] [[-UserId] <string[]>] [[-MemberTypes] <string[]>] [[-GuidPrefix] <string>] [[-FolderName] <string>] [[-IncludeExternalUsers] <string[]>] [[-Category] <string[]>] [-RequireEmailAddress] [-DoNotRequireAccountEnabled] [-DoNotRequireAssignedLicenses] [-ExcludeHiddenFromAddressList] [-HiddenAddressListSource <HiddenAddressListSource>] [-NicknameSource <string>] [-SyncField <string[]>] [-RemoveDuplicateContacts] [-SyncPhotos] [-PassThru] [-LogStream <string>] [-WhatIf] [-Confirm] [<CommonParameters>]
 ```
 
 ## DESCRIPTION
@@ -107,6 +107,12 @@ PS > Sync-O365PersonalContact -UserId 'user@contoso.com' -SyncField DisplayName,
 ### EXAMPLE 13
 ```powershell
 PS > Sync-O365PersonalContact -UserId 'user@contoso.com' -GuidPrefix 'O365Synchronizer' -RemoveDuplicateContacts -WhatIf
+```
+
+
+### EXAMPLE 14
+```powershell
+PS > Sync-O365PersonalContact -UserId 'user@contoso.com' -SyncPhotos -WhatIf -PassThru
 ```
 
 
@@ -384,6 +390,24 @@ Type: String[]
 Parameter Sets: __AllParameterSets
 Aliases: None
 Possible values: All, DisplayName, GivenName, Surname, Nickname, Mail, MobilePhone, HomePhone, BusinessPhones, CompanyName, Department, JobTitle, Manager, BusinessAddress, Categories
+
+Required: False
+Position: named
+Default value: None
+Accept pipeline input: False
+Accept wildcard characters: False
+```
+
+### -SyncPhotos
+Copies Entra user photos to managed personal contacts independently of SyncField.
+An absent source photo leaves the contact photo in place. Requires permission
+to read user profile photos and write mailbox contacts.
+
+```yaml
+Type: SwitchParameter
+Parameter Sets: __AllParameterSets
+Aliases: None
+Possible values:
 
 Required: False
 Position: named

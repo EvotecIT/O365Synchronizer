@@ -21,6 +21,10 @@
         $FolderNameEscaped = $FolderName.Replace("'", "''")
         $FolderInformation = Get-MgUserContactFolder -UserId $UserId -Filter "DisplayName eq '$FolderNameEscaped'"
         if (-not $FolderInformation) {
+            if ($WhatIfPreference) {
+                Write-O365Log -Text '[i] ', 'Would create contact folder ', $FolderName, ' for ', $UserId -Color Yellow, White, Cyan, White, Cyan
+                return [pscustomobject] @{ Id = $null; IsPlanned = $true }
+            }
             Write-O365Log -Text "[!] ", "User folder ", $FolderName, " not found for ", $UserId -Color Yellow, Yellow, Red, Yellow, Red
             # Create folder
             try {
