@@ -64,7 +64,7 @@ Possible values:
 
 Required: False
 Position: named
-Default value: False
+Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
@@ -97,7 +97,7 @@ Possible values:
 
 Required: False
 Position: named
-Default value: False
+Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
@@ -113,7 +113,7 @@ Possible values:
 
 Required: False
 Position: named
-Default value: False
+Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
@@ -164,7 +164,7 @@ Possible values: Host, Output, Verbose, Information
 
 Required: False
 Position: 3
-Default value: Host
+Default value: None
 Accept pipeline input: False
 Accept wildcard characters: False
 ```
